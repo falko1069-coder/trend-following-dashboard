@@ -115,7 +115,7 @@
                         </label>
                         <div class="flex items-center gap-1 mt-1">
                             <span class="text-slate-400 font-bold text-sm">฿</span>
-                            <input type="number" id="input-th-cash" min="0" step="1000" value="50000" class="w-full bg-transparent text-white font-bold text-sm outline-none">
+                            <input type="number" id="input-th-cash" min="0" step="any" placeholder="0" value="50000" class="w-full bg-transparent text-white font-bold text-sm outline-none placeholder-slate-600">
                         </div>
                     </div>
 
@@ -127,7 +127,7 @@
                         </label>
                         <div class="flex items-center gap-1 mt-1">
                             <span class="text-slate-400 font-bold text-sm">$</span>
-                            <input type="number" id="input-us-cash" min="0" step="100" value="1500" class="w-full bg-transparent text-white font-bold text-sm outline-none">
+                            <input type="number" id="input-us-cash" min="0" step="any" placeholder="0" value="1500" class="w-full bg-transparent text-white font-bold text-sm outline-none placeholder-slate-600">
                         </div>
                     </div>
 
@@ -139,7 +139,7 @@
                         </label>
                         <div class="flex items-center gap-1 mt-1">
                             <span class="text-slate-400 font-bold text-xs">$1 = ฿</span>
-                            <input type="number" id="input-fx-rate" min="1" step="0.1" value="34.5" class="w-full bg-transparent text-white font-bold text-sm outline-none">
+                            <input type="number" id="input-fx-rate" min="1" step="any" placeholder="34.5" value="34.5" class="w-full bg-transparent text-white font-bold text-sm outline-none placeholder-slate-600">
                         </div>
                     </div>
 
@@ -538,9 +538,22 @@
                             🌐 สลับข้ามตลาดได้ (TH ↔ US)
                         </button>
 
-                        <div id="advisor-sim-box" class="flex items-center gap-2 bg-[#090D16] border border-amber-500/40 rounded-xl px-3 py-1.5">
-                            <span class="text-[11px] text-amber-300 font-semibold">🔍 จำลองเช็คหุ้นหากถือ:</span>
-                            <select id="advisor-sim-select" onchange="renderPortfolioActionAdvisorUI()" class="bg-transparent text-xs font-bold text-white outline-none cursor-pointer"></select>
+                        <div id="advisor-sim-box" class="flex items-center gap-2 bg-[#090D16] border border-amber-500/40 rounded-xl px-2.5 py-1 min-w-[260px]">
+                            <span class="text-[11px] text-amber-300 font-semibold shrink-0">🔍 จำลองเช็ค:</span>
+                            <div class="flex-1 min-w-[165px] relative stock-picker-root" id="picker-advisor">
+                                <input type="hidden" id="advisor-sim-select" value="">
+                                <div class="flex items-center gap-1.5 bg-[#131824] border border-white/15 rounded-lg px-2.5 py-1 focus-within:border-amber-400 transition-all">
+                                    <i class="fa-solid fa-magnifying-glass text-amber-400 text-[11px] shrink-0"></i>
+                                    <input type="text" id="picker-advisor-input" autocomplete="off"
+                                        onfocus="openStockPicker('advisor')"
+                                        oninput="onStockPickerInput('advisor')"
+                                        onkeydown="onStockPickerKeydown('advisor', event)"
+                                        placeholder="ค้นหาหุ้น..."
+                                        class="w-full bg-transparent text-xs font-bold text-white outline-none placeholder-slate-400">
+                                    <button type="button" id="picker-advisor-toggle" onclick="toggleStockPicker('advisor')" class="text-[10px] text-slate-400 hover:text-amber-300 px-0.5 shrink-0">▼</button>
+                                </div>
+                                <div id="picker-advisor-dropdown" class="hidden absolute right-0 sm:left-0 min-w-[260px] mt-1.5 z-50 rounded-xl bg-[#0D121F] border border-amber-400/40 shadow-2xl overflow-hidden"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -566,8 +579,21 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5">
                     <div class="bg-[#090D16] border border-white/10 rounded-xl p-3">
-                        <label class="text-[10px] text-slate-400 uppercase font-bold block mb-1">1. เลือกหุ้นที่ได้รับปันผล</label>
-                        <select id="purify-ticker-select" onchange="onPurifyTickerChange()" class="w-full bg-transparent text-white font-bold text-sm outline-none cursor-pointer"></select>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold block mb-1.5">1. ค้นหา/เลือกหุ้นที่ได้รับปันผล</label>
+                        <div class="relative stock-picker-root" id="picker-purify">
+                            <input type="hidden" id="purify-ticker-select" value="">
+                            <div class="flex items-center gap-2 bg-[#131824] border border-white/15 rounded-xl px-3 py-1.5 focus-within:border-teal-400 transition-all">
+                                <i class="fa-solid fa-magnifying-glass text-teal-400 text-xs shrink-0"></i>
+                                <input type="text" id="picker-purify-input" autocomplete="off"
+                                    onfocus="openStockPicker('purify')"
+                                    oninput="onStockPickerInput('purify')"
+                                    onkeydown="onStockPickerKeydown('purify', event)"
+                                    placeholder="พิมพ์ค้นหาหุ้น..."
+                                    class="w-full bg-transparent text-xs font-bold text-white outline-none placeholder-slate-400">
+                                <button type="button" id="picker-purify-toggle" onclick="toggleStockPicker('purify')" class="text-[10px] text-slate-400 hover:text-teal-300 px-0.5 shrink-0">▼</button>
+                            </div>
+                            <div id="picker-purify-dropdown" class="hidden absolute left-0 right-0 mt-1.5 z-50 rounded-xl bg-[#0D121F] border border-teal-400/40 shadow-2xl overflow-hidden"></div>
+                        </div>
                         <p id="purify-stock-info" class="text-[10px] text-teal-400 mt-1.5">หนี้สินฮาลาล: -</p>
                     </div>
 
@@ -774,10 +800,24 @@
             </div>
 
             <div class="space-y-3.5">
-                <!-- เลือกหุ้นที่จะบันทึกเข้าพอร์ต -->
+                <!-- 🔍 ค้นหาและเลือกหุ้นที่จะบันทึกเข้าพอร์ต (พิมพ์เสิร์ชได้ทันทีไม่ต้องเลื่อนหา) -->
                 <div>
-                    <label class="text-xs text-slate-300 font-semibold block mb-1">เลือกหุ้นที่ต้องการบันทึก</label>
-                    <select id="hold-symbol-select" onchange="onHoldingSymbolSelectChange()" class="w-full bg-[#090D16] border border-white/15 rounded-xl px-3.5 py-2 text-sm font-bold text-white outline-none focus:border-emerald-500 cursor-pointer"></select>
+                    <label id="hold-picker-label" class="text-xs text-slate-300 font-semibold block mb-1">ค้นหาและเลือกหุ้นที่ต้องการบันทึกเข้าพอร์ต</label>
+                    <div class="relative stock-picker-root" id="picker-hold">
+                        <input type="hidden" id="hold-symbol-select" value="">
+                        <div class="flex items-center gap-2 bg-[#090D16] border border-white/15 rounded-xl px-3 py-2 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/30 transition-all">
+                            <i class="fa-solid fa-magnifying-glass text-emerald-400 text-xs shrink-0"></i>
+                            <input type="text" id="picker-hold-input" autocomplete="off"
+                                onfocus="openStockPicker('hold')"
+                                oninput="onStockPickerInput('hold')"
+                                onkeydown="onStockPickerKeydown('hold', event)"
+                                placeholder="พิมพ์ชื่อย่อ หรือชื่อบริษัท (เช่น HLAL, TSM, BDMS)..."
+                                class="w-full bg-transparent text-sm font-semibold text-white outline-none placeholder-slate-400">
+                            <button type="button" id="picker-hold-toggle" onclick="toggleStockPicker('hold')" class="text-[11px] text-slate-400 hover:text-emerald-300 px-1 shrink-0" title="เปิดรายการหุ้นทั้งหมด">▼</button>
+                        </div>
+                        <div id="picker-hold-selected-bar" class="flex items-center justify-between text-[11px] text-slate-400 mt-1 px-1"></div>
+                        <div id="picker-hold-dropdown" class="hidden absolute left-0 right-0 mt-1.5 z-50 rounded-xl bg-[#0D121F] border border-emerald-500/40 shadow-2xl overflow-hidden"></div>
+                    </div>
                 </div>
 
                 <div>
@@ -787,7 +827,7 @@
                             ใช้จำนวนหุ้นแนะนำ (0 หุ้น)
                         </button>
                     </div>
-                    <input type="number" id="hold-input-shares" step="any" min="0" placeholder="เช่น 100 หรือ 0.05" oninput="updateHoldingPreview()" class="w-full bg-[#090D16] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-emerald-500">
+                    <input type="number" id="hold-input-shares" step="any" min="0" placeholder="เช่น 100 หรือ 0.07234" oninput="updateHoldingPreview()" class="w-full bg-[#090D16] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-emerald-500">
                 </div>
 
                 <div>
@@ -936,11 +976,7 @@
 
                 populatePurifySelect();
                 if (preselectPurifySymbol) {
-                    const sel = document.getElementById('purify-ticker-select');
-                    if (sel) {
-                        sel.value = preselectPurifySymbol;
-                        onPurifyTickerChange();
-                    }
+                    selectStockPickerItem('purify', preselectPurifySymbol, true);
                 }
                 renderPortfolioAndPurifyView();
             } else {
@@ -1069,7 +1105,7 @@
                 return;
             }
             const isTHOpen = (time >= 3.0 && time <= 5.5) || (time >= 7.0 && time <= 9.5);
-            const isUSOpen = (time >= 14.5 && time < 20.0);
+            const isUSOpen = (time >= 13.5 && time < 21.0);
 
             if (isTHOpen) {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
@@ -1285,7 +1321,7 @@
                 const allocAmount = Math.round((availableCash * allocPct) / 100);
                 const execPrice = bestBuyPrice > 0 ? bestBuyPrice : price;
                 const rawShares = execPrice > 0 ? allocAmount / execPrice : 0;
-                const recommendedShares = rawShares >= 1 ? Math.floor(rawShares) : Number(rawShares.toFixed(2));
+                const recommendedShares = rawShares >= 1 ? Math.floor(rawShares) : Number(rawShares.toFixed(4));
 
                 const expectedProfitMoney = Math.round(allocAmount * (upsidePct / 100));
                 const maxLossMoney = Math.round(allocAmount * (downsidePct / 100));
@@ -1701,10 +1737,11 @@
             const sel = document.getElementById('advisor-sim-select');
             if (!sel || processedStocksData.length === 0) return;
             const currentVal = sel.value;
-            sel.innerHTML = processedStocksData.map(s => `<option value="${s.symbol}" class="bg-[#131824]">${s.symbol} (${s.name})</option>`).join('');
-            if (currentVal && processedStocksData.some(s => s.symbol === currentVal)) {
-                sel.value = currentVal;
-            }
+            const targetVal = (currentVal && processedStocksData.some(s => s.symbol === currentVal))
+                ? currentVal
+                : processedStocksData[0].symbol;
+            sel.value = targetVal;
+            syncStockPickerDisplay('advisor');
         }
 
         function toggleAdvisorCrossMarket() {
@@ -2441,20 +2478,269 @@
             });
         }
 
+        // =======================================================================
+        // 🔍 ระบบช่องค้นหาและเลือกหุ้นแบบพิมพ์เสิร์ชได้ทันที (Searchable Stock Picker)
+        // ใช้งานร่วมกันทั้งหน้าต่างบันทึกพอร์ต (hold), เครื่องคิดเลขปันผล (purify), และจำลองปรับพอร์ต (advisor)
+        // =======================================================================
+        const STOCK_PICKER_CONFIG = {
+            hold: {
+                hiddenId: 'hold-symbol-select',
+                compact: false,
+                onChange: () => onHoldingSymbolSelectChange()
+            },
+            purify: {
+                hiddenId: 'purify-ticker-select',
+                compact: true,
+                onChange: () => onPurifyTickerChange()
+            },
+            advisor: {
+                hiddenId: 'advisor-sim-select',
+                compact: true,
+                onChange: () => renderPortfolioActionAdvisorUI()
+            }
+        };
+
+        const stockPickerState = {
+            hold: { isOpen: false, mktTab: 'ALL' },
+            purify: { isOpen: false, mktTab: 'ALL' },
+            advisor: { isOpen: false, mktTab: 'ALL' }
+        };
+
+        function getFilteredStocksForPicker(key) {
+            const inputEl = document.getElementById(`picker-${key}-input`);
+            const q = (inputEl ? inputEl.value : '').trim().toLowerCase();
+            const mktTab = stockPickerState[key].mktTab || 'ALL';
+
+            return processedStocksData.filter(s => {
+                if (mktTab !== 'ALL' && s.market !== mktTab) return false;
+                if (!q) return true;
+                const cleanSym = (s.symbol || '').replace('.BK', '').toLowerCase();
+                return (
+                    (s.symbol || '').toLowerCase().includes(q) ||
+                    cleanSym.includes(q) ||
+                    (s.name || '').toLowerCase().includes(q)
+                );
+            });
+        }
+
+        function syncStockPickerDisplay(key) {
+            const cfg = STOCK_PICKER_CONFIG[key];
+            if (!cfg) return;
+            const hiddenEl = document.getElementById(cfg.hiddenId);
+            const inputEl = document.getElementById(`picker-${key}-input`);
+            const toggleBtn = document.getElementById(`picker-${key}-toggle`);
+            const selectedBar = document.getElementById(`picker-${key}-selected-bar`);
+            if (!hiddenEl || !inputEl) return;
+
+            const selected = processedStocksData.find(s => s.symbol === hiddenEl.value) || processedStocksData[0] || null;
+            if (selected) {
+                inputEl.placeholder = cfg.compact
+                    ? `เลือก: ${selected.symbol} (พิมพ์ค้นหา...)`
+                    : `เลือกอยู่: ${selected.symbol} — พิมพ์เพื่อค้นหาตัวอื่น...`;
+            }
+
+            if (toggleBtn) {
+                if (inputEl.value.trim()) {
+                    toggleBtn.innerText = '✕';
+                    toggleBtn.title = 'ล้างคำค้นหา';
+                } else {
+                    toggleBtn.innerText = stockPickerState[key].isOpen ? '▲' : '▼';
+                    toggleBtn.title = 'เปิดรายการหุ้นทั้งหมด';
+                }
+            }
+
+            if (selectedBar && selected) {
+                const flag = selected.market === 'TH' ? '🇹🇭' : '🇺🇸';
+                const heldBadge = selected.isHeld
+                    ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold shrink-0 ml-2">ถือ ${selected.heldShares} หุ้น</span>`
+                    : '';
+                selectedBar.innerHTML = `
+                    <span class="truncate">กำลังเลือก: <strong class="text-emerald-300">${flag} ${selected.symbol}</strong> — ${selected.name}</span>
+                    ${heldBadge}
+                `;
+            }
+        }
+
+        function renderStockPickerDropdown(key) {
+            const cfg = STOCK_PICKER_CONFIG[key];
+            const dropdownEl = document.getElementById(`picker-${key}-dropdown`);
+            const hiddenEl = document.getElementById(cfg.hiddenId);
+            if (!dropdownEl || !hiddenEl) return;
+
+            const currentVal = hiddenEl.value;
+            const mktTab = stockPickerState[key].mktTab || 'ALL';
+            const filtered = getFilteredStocksForPicker(key);
+            const inputEl = document.getElementById(`picker-${key}-input`);
+            const rawQ = (inputEl ? inputEl.value : '').trim();
+
+            const tabsHtml = [
+                { id: 'ALL', label: `ทั้งหมด (${processedStocksData.length})` },
+                { id: 'US', label: '🇺🇸 US' },
+                { id: 'TH', label: '🇹🇭 TH' }
+            ].map(t => {
+                const cls = mktTab === t.id
+                    ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40'
+                    : 'text-slate-400 hover:text-white border border-transparent';
+                return `<button type="button" onmousedown="event.preventDefault()" onclick="setStockPickerMktTab('${key}', '${t.id}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold transition-all ${cls}">${t.label}</button>`;
+            }).join('');
+
+            let listHtml = '';
+            if (filtered.length === 0) {
+                listHtml = `<div class="px-3 py-5 text-center text-xs text-slate-500">ไม่พบหุ้นที่ตรงกับ "${rawQ.replace(/</g, '&lt;')}"</div>`;
+            } else {
+                listHtml = filtered.map(s => {
+                    const isSelected = s.symbol === currentVal;
+                    const flag = s.market === 'TH' ? '🇹🇭' : '🇺🇸';
+                    const curr = s.currency || '$';
+                    const rowCls = isSelected ? 'bg-emerald-500/20 text-white' : 'hover:bg-white/[0.06] text-slate-200';
+                    const heldTag = s.isHeld
+                        ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/25 text-indigo-200 font-bold">ถือ ${s.heldShares} หุ้น</span>`
+                        : '';
+                    const selTag = isSelected
+                        ? `<span class="text-[10px] text-emerald-400 font-bold">✓ เลือกอยู่</span>`
+                        : '';
+                    const trendShort = s.statusKey === 'EARLY_UP'
+                        ? '<span class="text-yellow-300">⚡ ต้นรอบ</span>'
+                        : s.statusKey === 'UP'
+                        ? '<span class="text-emerald-400">ขาขึ้น</span>'
+                        : s.statusKey === 'WARNING'
+                        ? '<span class="text-orange-400">เตือนภัย</span>'
+                        : '<span class="text-rose-400">ขาลง</span>';
+
+                    return `
+                        <button type="button" onmousedown="event.preventDefault()" onclick="selectStockPickerItem('${key}', '${s.symbol}')" class="w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-all ${rowCls}">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-xs font-extrabold text-white">${flag} ${s.symbol}</span>
+                                    ${heldTag}
+                                    ${selTag}
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate">${s.name}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <p class="text-xs font-bold text-white">${s.price > 0 ? curr + s.price.toFixed(2) : '-'}</p>
+                                <p class="text-[10px]">${trendShort}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            dropdownEl.innerHTML = `
+                <div class="flex items-center justify-between gap-1 px-2.5 py-1.5 border-b border-white/10 bg-[#090D16]">
+                    <div class="flex items-center gap-1">${tabsHtml}</div>
+                    <span class="text-[10px] text-slate-500">พบ ${filtered.length} ตัว</span>
+                </div>
+                <div class="max-h-56 overflow-y-auto divide-y divide-white/5">${listHtml}</div>
+            `;
+        }
+
+        function openStockPicker(key) {
+            Object.keys(stockPickerState).forEach(k => {
+                if (k !== key) closeStockPicker(k);
+            });
+            stockPickerState[key].isOpen = true;
+            const dropdownEl = document.getElementById(`picker-${key}-dropdown`);
+            if (dropdownEl) {
+                renderStockPickerDropdown(key);
+                dropdownEl.classList.remove('hidden');
+            }
+            syncStockPickerDisplay(key);
+        }
+
+        function closeStockPicker(key) {
+            if (!stockPickerState[key]) return;
+            stockPickerState[key].isOpen = false;
+            const dropdownEl = document.getElementById(`picker-${key}-dropdown`);
+            if (dropdownEl) dropdownEl.classList.add('hidden');
+            syncStockPickerDisplay(key);
+        }
+
+        function toggleStockPicker(key) {
+            const inputEl = document.getElementById(`picker-${key}-input`);
+            if (inputEl && inputEl.value.trim()) {
+                inputEl.value = '';
+                openStockPicker(key);
+                inputEl.focus();
+                return;
+            }
+            if (stockPickerState[key].isOpen) {
+                closeStockPicker(key);
+            } else {
+                openStockPicker(key);
+                if (inputEl) inputEl.focus();
+            }
+        }
+
+        function setStockPickerMktTab(key, mkt) {
+            stockPickerState[key].mktTab = mkt;
+            renderStockPickerDropdown(key);
+        }
+
+        function onStockPickerInput(key) {
+            if (!stockPickerState[key].isOpen) {
+                openStockPicker(key);
+            } else {
+                renderStockPickerDropdown(key);
+                syncStockPickerDisplay(key);
+            }
+        }
+
+        function onStockPickerKeydown(key, event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const filtered = getFilteredStocksForPicker(key);
+                if (filtered.length > 0) {
+                    selectStockPickerItem(key, filtered[0].symbol);
+                }
+            } else if (event.key === 'Escape') {
+                closeStockPicker(key);
+            }
+        }
+
+        function selectStockPickerItem(key, symbol, silentClear = false) {
+            const cfg = STOCK_PICKER_CONFIG[key];
+            if (!cfg) return;
+            const hiddenEl = document.getElementById(cfg.hiddenId);
+            const inputEl = document.getElementById(`picker-${key}-input`);
+            if (hiddenEl) hiddenEl.value = symbol;
+            if (inputEl) inputEl.value = '';
+            closeStockPicker(key);
+            syncStockPickerDisplay(key);
+            if (!silentClear || cfg.onChange) {
+                cfg.onChange();
+            }
+        }
+
+        // ปิดเมนูค้นหาหุ้นอัตโนมัติเมื่อคลิกพื้นที่ด้านนอก
+        document.addEventListener('mousedown', (e) => {
+            if (!e.target.closest('.stock-picker-root')) {
+                Object.keys(stockPickerState).forEach(k => {
+                    if (stockPickerState[k].isOpen) closeStockPicker(k);
+                });
+            }
+        });
+
         // 💼 ฟังก์ชันเปิด/บันทึกหน้าต่าง Holding Editor Modal
         function openHoldingModal(symbol, event) {
             if (event) event.stopPropagation();
             if (!processedStocksData || processedStocksData.length === 0) return;
 
-            const selectEl = document.getElementById('hold-symbol-select');
-            selectEl.innerHTML = processedStocksData.map(s => {
-                const tag = s.isHeld ? ` [ถืออยู่ ${s.heldShares} หุ้น]` : '';
-                return `<option value="${s.symbol}" class="bg-[#131824]">${s.symbol} - ${s.name}${tag}</option>`;
-            }).join('');
+            const labelEl = document.getElementById('hold-picker-label');
+            if (labelEl) {
+                labelEl.innerText = `ค้นหาและเลือกหุ้นที่ต้องการบันทึกเข้าพอร์ต (ครบ ${processedStocksData.length} ตัว)`;
+            }
 
+            const selectEl = document.getElementById('hold-symbol-select');
             const targetSym = symbol || processedStocksData[0].symbol;
             selectEl.value = targetSym;
             currentEditingSymbol = targetSym;
+
+            const searchInput = document.getElementById('picker-hold-input');
+            if (searchInput) searchInput.value = '';
+            stockPickerState.hold.mktTab = 'ALL';
+            closeStockPicker('hold');
+            syncStockPickerDisplay('hold');
             syncHoldingModalFields(targetSym);
 
             const modal = document.getElementById('holding-modal');
@@ -2548,24 +2834,28 @@
         }
 
         function closeHoldingModal(event) {
+            closeStockPicker('hold');
             const modal = document.getElementById('holding-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
         // 🕌 ฟังก์ชันเครื่องคิดเลขชำระล้างเงินปันผลฮาลาล (Halal Dividend Purification)
+        let lastPurifySyncedSymbol = null;
         function populatePurifySelect() {
             const selectEl = document.getElementById('purify-ticker-select');
             if (!selectEl || processedStocksData.length === 0) return;
             const currentVal = selectEl.value;
-            selectEl.innerHTML = processedStocksData.map(s => {
-                const heldTag = s.isHeld ? ` [ถืออยู่ ${s.heldShares} หุ้น]` : '';
-                return `<option value="${s.symbol}" class="bg-[#131824]">${s.symbol} (${s.name})${heldTag}</option>`;
-            }).join('');
-            if (currentVal && processedStocksData.some(s => s.symbol === currentVal)) {
-                selectEl.value = currentVal;
+            const targetVal = (currentVal && processedStocksData.some(s => s.symbol === currentVal))
+                ? currentVal
+                : processedStocksData[0].symbol;
+            selectEl.value = targetVal;
+            syncStockPickerDisplay('purify');
+            // รีเซ็ตค่าเรท/ภาษีเฉพาะตอนเปลี่ยนหุ้นหรือโหลดครั้งแรก (ไม่รบกวนตอนเว็บซิงค์ราคาทุก 60 วิ)
+            if (lastPurifySyncedSymbol !== targetVal) {
+                lastPurifySyncedSymbol = targetVal;
+                onPurifyTickerChange();
             }
-            onPurifyTickerChange();
             renderPurificationLogs();
         }
 
@@ -2573,9 +2863,10 @@
             const symbol = document.getElementById('purify-ticker-select').value;
             const stock = processedStocksData.find(s => s.symbol === symbol) || processedStocksData[0];
             if (!stock) return;
+            lastPurifySyncedSymbol = stock.symbol;
 
             document.getElementById('purify-curr-symbol').innerText = stock.currency || '$';
-            document.getElementById('purify-stock-info').innerText = `หนี้สินฮาลาล: ${stock.debtRatio.toFixed(1)}% (${stock.isHalal ? 'ผ่านเกณฑ์' : 'เกินเกณฑ์'})`;
+            document.getElementById('purify-stock-info').innerText = `${stock.symbol} · หนี้สินฮาลาล: ${stock.debtRatio.toFixed(1)}% (${stock.isHalal ? 'ผ่านเกณฑ์' : 'เกินเกณฑ์'})`;
             document.getElementById('purify-rate-input').value = stock.purificationRate ?? 1.5;
             document.getElementById('purify-rate-hint').innerText = `ค่าประมาณการของ ${stock.symbol}: ${stock.purificationRate ?? 1.5}%`;
             setPurifyTax(stock.market === 'TH' ? 10 : 15);
